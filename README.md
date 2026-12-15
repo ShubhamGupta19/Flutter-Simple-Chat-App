@@ -1,20 +1,45 @@
+# Flash Chat
 
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![Dart 2](https://img.shields.io/badge/Dart-2-0175C2) ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-A94B00)
 
-A new Flutter application.
-A simple Chat Application with some Firebase Authentication.
+Flash Chat is a shared chat room built with Flutter. Register with an email address, sign in, and watch new messages appear across connected devices. Your own bubbles display **You**. Other participants appear by email address.
 
-<img src ="https://github.com/ShubhamGupta19/Flutter-Simple-Chat-App/blob/master/simplechat.gif">
+<p align="center">
+  <img src="./simplechat.gif" width="280" alt="Flash Chat demo showing the mobile interface">
+</p>
 
+## How a message reaches the room
 
-## Getting Started
+```mermaid
+flowchart TD
+  A[Registration or sign-in] --> B[Firebase Authentication]
+  B --> C[Chat screen]
+  C -->|Send| D[(Firestore messages)]
+  D -->|Ordered snapshots| E[Message bubbles on each client]
+```
 
-This project is a starting point for a Flutter application.
+The [chat screen](lib/screens/chat_screen.dart) subscribes to one shared collection. It orders documents by a timestamp from the sending device, so devices with different clock settings can disagree about when a message was sent.
 
-A few resources to get you started if this is your first Flutter project:
+| Firestore collection | Fields written | Purpose |
+| --- | --- | --- |
+| `Name` | `name`, `email` | [Registration](lib/screens/registration_screen.dart) saves a profile after account creation. |
+| `messages` | `sender`, `text`, `timestamp` | Each send stores the sender's email, message body and Unix time in milliseconds. |
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+## Run locally
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Use a Flutter SDK bundled with Dart 2 and a compatible native build toolchain. The [dependency manifest](pubspec.yaml) uses legacy FlutterFire packages and excludes Dart 3.
+
+```sh
+git clone https://github.com/ShubhamGupta19/Flutter-Simple-Chat-App.git
+cd Flutter-Simple-Chat-App
+flutter pub get
+```
+
+1. Create a development Firebase project and register your target app using the package or bundle identifier in its native project.
+2. Supply your own platform configuration in `android/app/google-services.json` or `ios/Runner/GoogleService-Info.plist` for the selected platform.
+3. Enable Email/Password authentication and create a Firestore database. Configure access for authenticated room reads, message creation with the signed-in email, and profile creation by the account owner.
+4. Start an emulator or connect a device and run `flutter run`.
+
+## Try it with two accounts
+
+Open two clients connected to the same development project. Register separate test accounts and send a short message from each. Both clients should update without a refresh. Check that each client sees **You** on its own messages and the other account's email on replies.
