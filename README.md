@@ -8,6 +8,12 @@ Flash Chat is a shared chat room built with Flutter. Register with an email addr
   <img src="./simplechat.gif" width="280" alt="Flash Chat demo showing the mobile interface">
 </p>
 
+[Example](#try-the-example) · [Architecture](#how-a-message-reaches-the-room) · [Setup](#run-locally) · [Trade-offs](#trade-offs)
+
+## Try the example
+
+Connect two clients to the same Firebase development project. Send a message from each and check that both screens update without a refresh.
+
 ## How a message reaches the room
 
 ```mermaid
@@ -43,3 +49,7 @@ flutter pub get
 ## Try it with two accounts
 
 Open two clients connected to the same development project. Register separate test accounts and send a short message from each. Both clients should update without a refresh. Check that each client sees **You** on its own messages and the other account's email on replies.
+
+## Trade-offs
+
+The prototype uses one shared room and shows other participants by email. Treat the Firebase rules and choice of test accounts as part of the demo setup.
