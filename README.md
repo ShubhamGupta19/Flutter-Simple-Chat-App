@@ -10,6 +10,10 @@ Flash Chat is a shared chat room built with Flutter. Register with an email addr
 
 [Example](#try-the-example) · [Architecture](#how-a-message-reaches-the-room) · [Setup](#run-locally) · [Trade-offs](#trade-offs)
 
+## Tech stack flow
+
+![Flutter · Dart to Firebase Auth to Cloud Firestore to Flutter · Dart](docs/tech-stack-flow.svg)
+
 ## Try the example
 
 Connect two clients to the same Firebase development project. Send a message from each and check that both screens update without a refresh.
