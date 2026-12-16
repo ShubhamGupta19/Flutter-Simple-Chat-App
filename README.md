@@ -10,15 +10,13 @@ Flash Chat is a shared chat room built with Flutter. Register with an email addr
 
 [Example](#try-the-example) · [Architecture](#how-a-message-reaches-the-room) · [Setup](#run-locally) · [Trade-offs](#trade-offs)
 
-## Tech stack flow
-
-![Flutter · Dart to Firebase Auth to Cloud Firestore to Flutter · Dart](docs/tech-stack-flow.svg)
-
 ## Try the example
 
 Connect two clients to the same Firebase development project. Send a message from each and check that both screens update without a refresh.
 
-## How a message reaches the room
+## System architecture
+
+### How a message reaches the room
 
 ```mermaid
 flowchart TD
@@ -34,6 +32,14 @@ The [chat screen](lib/screens/chat_screen.dart) subscribes to one shared collect
 | --- | --- | --- |
 | `Name` | `name`, `email` | [Registration](lib/screens/registration_screen.dart) saves a profile after account creation. |
 | `messages` | `sender`, `text`, `timestamp` | Each send stores the sender's email, message body and Unix time in milliseconds. |
+
+## Tech stack flow
+
+![Flutter · Dart to Firebase Auth to Cloud Firestore to Flutter · Dart](docs/tech-stack-flow.svg)
+
+## Validation
+
+Use two authenticated clients to verify that ordered Firestore snapshots update both screens and that each sender sees their own messages labeled **You**.
 
 ## Run locally
 
